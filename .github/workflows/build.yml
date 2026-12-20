@@ -21,7 +21,7 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           PL=$(ls -d $ANDROID_HOME/platforms/android-* | sort -V | tail -1)
           $BT/aapt2 compile --dir res -o res.zip
-          $BT/aapt2 link -o base.apk -I $PL/android.jar --manifest AndroidManifest.xml -R res.zip --min-sdk-version 29 --target-sdk-version 34 --version-code ${{ github.run_number }} --version-name 0.1.${{ github.run_number }}
+          $BT/aapt2 link -o base.apk -I $PL/android.jar --manifest AndroidManifest.xml res.zip --min-sdk-version 29 --target-sdk-version 34 --version-code ${{ github.run_number }} --version-name 0.1.${{ github.run_number }}
           zip -r base.apk lib
           $BT/zipalign -p -f 4 base.apk aligned.apk
           $BT/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android --out ShaderXdroid.apk aligned.apk
